@@ -166,6 +166,41 @@ include:
 
 
   ###
+  # Dongle Mode
+  #
+  # A keyless dongle plugged into the host acts as the split "central", and
+  # every keyboard half becomes a "peripheral". Peripheral halves do NOT work
+  # without the dongle: to go back to a regular split keyboard, flash the
+  # regular firmwares above instead.
+  #
+  # Whenever you switch between regular and dongle mode, flash `settings_reset`
+  # on every device first (dongle included) to clear old Bluetooth bonds.
+  # More info: https://zmk.dev/docs/hardware-integration/dongle
+  #
+  # The dongle can be any BLE-capable board (see the list at the top of this
+  # file). nRF52840 ProMicro boards ship with the nice!nano bootloader and use
+  # the nice!nano v2 firmware.
+  ##
+
+    # Corne dongle (nRF52840 ProMicro / nice!nano v2), with ZMK Studio
+  - board: nice_nano@2//zmk
+    shield: corne_dongle
+    artifact-name: corne_dongle
+    snippet: studio-rpc-usb-uart
+    cmake-args: *cmake-args
+
+    # Corne halves as peripherals (nice!nano v2)
+  - board: nice_nano@2//zmk
+    shield: corne_left
+    artifact-name: corne_left_peripheral
+    cmake-args: &peripheral-args -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+  - board: nice_nano@2//zmk
+    shield: corne_right
+    artifact-name: corne_right_peripheral
+    cmake-args: *peripheral-args
+
+
+  ###
   # BLE Resets
   #
   # Some Bluetooth connection issues require flashing/resettting the MCU,

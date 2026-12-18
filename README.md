@@ -93,6 +93,30 @@ You might have to change the `board` field to match the micro-controller unit as
 
 If your keeb has an onboard controller, there’s nothing to configure.
 
+### Dongle Mode: [`build-dongle.yaml`](build-dongle.yaml)
+
+A split keyboard can use a keyless [dongle](https://zmk.dev/docs/hardware-integration/dongle)
+plugged into the host as its “central” part, which turns every half into a “peripheral”
+(better battery life for the former central half, and usually lower latency).
+
+Dongle-mode firmwares are built by a separate CI job, in the `firmware-selenium-dongle` archive.
+The dongle shields live in [`boards/shields/`](boards/shields) and reuse the regular keymap.
+Currently supported: **Corne** with a Nordic **nRF52840 Dongle** (`corne_dongle`,
+`corne_left_peripheral`, `corne_right_peripheral`).
+
+Peripheral halves do not work without the dongle. To switch between regular and dongle mode:
+
+1. flash `settings_reset` on every device (`nice_nano_v2_settings_reset` for the halves,
+   `nrf52840dongle_settings_reset` for the dongle)
+2. flash the firmwares of the mode you want: `firmware-selenium` for regular mode,
+   `firmware-selenium-dongle` for dongle mode
+
+The nRF52840 Dongle has no UF2 bootloader. To flash it, plug it in, press its sideways RESET button
+(the red LED starts pulsing), then flash the `.hex` file with [nRF Connect Programmer] or `nrfutil`.
+ZMK Studio runs on the dongle in dongle mode.
+
+[nRF Connect Programmer]: https://docs.nordicsemi.com/bundle/nrf-connect-programmer/page/index.html
+
 
 Non-ASCII Layouts
 ----------------------------------------------------------------------------------------------------

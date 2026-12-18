@@ -6,3 +6,12 @@ jobs:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
     with:
       archive_name: firmware-selenium
+
+  # Dongle-mode firmwares, see `build-dongle.yaml`
+  build-dongle:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    with:
+      build_matrix_path: build-dongle.yaml
+      archive_name: firmware-selenium-dongle
+      # The nRF52840 Dongle's stock bootloader takes .hex files (no UF2)
+      fallback_binary: hex

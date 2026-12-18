@@ -13,6 +13,26 @@
 #include <layouts/foostan/corne/5column.dtsi>
 #include <layouts/foostan/corne/6column.dtsi>
 
+/*
+ * Power: run the nRF52840's regulators in LDO mode instead of DC/DC.
+ *
+ * nice!nano v2 firmware turns on both DC/DC converters (REG0 and REG1), which
+ * only work if the board has the matching inductors. Many cheap nRF52840
+ * ProMicro clones (nice!nano bootloader, no inductors) lose power as soon as
+ * the firmware starts: the bootloader still works, but the firmware never
+ * shows up over USB.
+ *
+ * LDO mode works on any nRF52840 board. It uses slightly more power, which
+ * doesn't matter for a dongle powered over USB.
+ */
+&reg0 {
+    status = "disabled";
+};
+
+&reg1 {
+    regulator-initial-mode = <NRF5X_REG_MODE_LDO>;
+};
+
 &foostan_corne_6col_layout {
     transform = <&default_transform>;
 };

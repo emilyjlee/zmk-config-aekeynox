@@ -179,7 +179,8 @@ include:
   #
   # The dongle can be any BLE-capable board (see the list at the top of this
   # file). nRF52840 ProMicro boards ship with the nice!nano bootloader and use
-  # the nice!nano v2 firmware.
+  # the nice!nano v2 firmware. The dongle shields run the chip's regulators in
+  # LDO mode, since many of these clones lack the inductors DC/DC mode needs.
   ##
 
     # Corne dongle (nRF52840 ProMicro / nice!nano v2), with ZMK Studio

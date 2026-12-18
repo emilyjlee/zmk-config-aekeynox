@@ -113,6 +113,11 @@ Peripheral halves do not work without the dongle. To switch between regular and 
 
 ZMK Studio runs on the dongle in dongle mode.
 
+Note: many cheap nRF52840 ProMicro clones lack the inductors that the nRF52840’s DC/DC power mode
+needs, so regular nice!nano v2 firmware never starts on them (the bootloader still works). The
+dongle shields therefore use LDO mode, which works on any nRF52840 board. If you use such a clone
+as a keyboard half, it will need the same change.
+
 
 Non-ASCII Layouts
 ----------------------------------------------------------------------------------------------------

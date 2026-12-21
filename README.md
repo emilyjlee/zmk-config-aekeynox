@@ -93,6 +93,31 @@ You might have to change the `board` field to match the micro-controller unit as
 
 If your keeb has an onboard controller, there’s nothing to configure.
 
+### Dongle Mode
+
+A split keyboard can use a keyless [dongle](https://zmk.dev/docs/hardware-integration/dongle)
+plugged into the host as its “central” part, which turns every half into a “peripheral”
+(better battery life for the former central half, and usually lower latency).
+
+The dongle shields live in [`boards/shields/`](boards/shields) and reuse the regular keymap.
+Dongle-mode firmwares are listed in the “Dongle Mode” section of [`build.yaml`](build.yaml).
+Currently supported: **Corne**, with an nRF52840 ProMicro / nice!nano v2 as dongle
+(`corne_dongle`, `corne_left_peripheral`, `corne_right_peripheral`).
+
+Peripheral halves do not work without the dongle. To switch between regular and dongle mode:
+
+1. flash `nice_nano_v2_settings_reset` on every device (dongle included)
+2. flash the firmwares of the mode you want:
+   - regular mode: `corne_left` + `corne_right`
+   - dongle mode: `corne_dongle` + `corne_left_peripheral` + `corne_right_peripheral`
+
+ZMK Studio runs on the dongle in dongle mode.
+
+Note: many cheap nRF52840 ProMicro clones lack the inductors that the nRF52840’s DC/DC power mode
+needs, so regular nice!nano v2 firmware never starts on them (the bootloader still works). The
+dongle shields therefore use LDO mode, which works on any nRF52840 board. If you use such a clone
+as a keyboard half, it will need the same change.
+
 
 Non-ASCII Layouts
 ----------------------------------------------------------------------------------------------------
